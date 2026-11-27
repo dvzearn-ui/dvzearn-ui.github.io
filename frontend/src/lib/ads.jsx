@@ -18,8 +18,8 @@ import { useEffect, useRef } from "react";
 
 // Set VITE_GOOGLE_ADS_CLIENT in .env to override the default below.
 const AD_CLIENT =
-  import.meta.env.VITE_GOOGLE_ADS_CLIENT || "";
-const AUTO_ADS = import.meta.env.VITE_GOOGLE_AUTO_ADS === "true";
+  (import.meta.env.VITE_GOOGLE_ADS_CLIENT || "").trim();
+const AUTO_ADS = (import.meta.env.VITE_GOOGLE_AUTO_ADS || "").trim() === "true";
 const AD_ENABLED = Boolean(AD_CLIENT);
 
 export const AD_SLOTS = {
@@ -83,9 +83,13 @@ let scriptLoaded = false;
 function loadAdsByGoogle() {
   if (!AD_ENABLED || scriptLoaded || typeof window === "undefined") return;
   scriptLoaded = true;
+  if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    return;
+  }
   const s = document.createElement("script");
   s.async = true;
-  s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+  s.crossOrigin = "anonymous";
+  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(AD_CLIENT)}`;
   s.setAttribute("data-ad-client", AD_CLIENT);
   document.head.appendChild(s);
 }
@@ -95,11 +99,15 @@ export function runAutoAds() {
   if (!AD_ENABLED) return;
   loadAdsByGoogle();
   if (AUTO_ADS) {
-    (window.adsbygoogle = window.adsbygoogle || []).push({ enable_page_level_ads: true });
+    (window.adsbygoogle = window.adsbygoogle || []).push({
+      google_ad_client: AD_CLIENT,
+      enable_page_level_ads: true,
+    });
   }
 }
 
 function renderAd(slotDef, { parent, display } = {}) {
+  if (!AD_ENABLED) return;
   const el = document.createElement("ins");
   el.className = "adsbygoogle";
   el.style.display = display || "block";
@@ -113,7 +121,11 @@ function renderAd(slotDef, { parent, display } = {}) {
     el.setAttribute("data-full-width-responsive", "true");
   }
   parent.appendChild(el);
-  (window.adsbygoogle = window.adsbygoogle || []).push({});
+  try {
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  } catch {
+    // Ignore AdSense push errors (e.g. ad blockers or duplicate pushes).
+  }
 }
 
 // Thin "Advertisement" label shown above every live ad unit (AdSense policy).
@@ -142,7 +154,7 @@ export function AdUnit({
   const fired = useRef(false);
 
   useEffect(() => {
-    if (!slot || fired.current || typeof window === "undefined") return;
+    if (!AD_ENABLED || !slot || fired.current || typeof window === "undefined") return;
     const el = host.current;
     if (!el) return;
 
