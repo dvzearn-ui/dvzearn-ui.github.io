@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+backend/data/log.jsonl
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
