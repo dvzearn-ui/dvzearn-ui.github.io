@@ -37,7 +37,7 @@ export default function ContactForm({
 
   return (
     <form className="form-card" onSubmit={handleSubmit}>
-      <h1>{title}</h1>
+      <h2>{title}</h2>
       {subtitle && <p className="lead">{subtitle}</p>}
       <div className="form-row">
         <div>
@@ -83,7 +83,7 @@ export default function ContactForm({
         />
       </div>
       {status.ok && (
-        <p className="status ok">Your message has been sent — we'll get back to you soon!</p>
+        <p className="status ok">Your message has been sent. We'll get back to you if a reply is needed.</p>
       )}
       {status.err && <p className="status err">{status.err}</p>}
       <div className="btn-row">

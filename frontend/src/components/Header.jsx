@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { AdUnit, AD_SLOTS } from "../lib/ads";
 
 const navItems = [
   { to: "/", label: "Home" },
@@ -8,7 +7,10 @@ const navItems = [
   { to: "/contact", label: "Contact" },
 ];
 
-export default function Header({ showAd = true }) {
+// Site header holds navigation only. No ads are placed inside the header or
+// adjacent to navigation links (Google AdSense ad placement policy); the
+// optional leaderboard ad lives in Layout, below the header, above content.
+export default function Header() {
   return (
     <header className="site-header">
       <div className="inner">
@@ -23,11 +25,6 @@ export default function Header({ showAd = true }) {
           ))}
         </nav>
       </div>
-      {showAd && (
-        <div className="leaderboard-slot">
-          <AdUnit slot={AD_SLOTS.leaderboard} placeholder="Leaderboard ad" />
-        </div>
-      )}
     </header>
   );
 }

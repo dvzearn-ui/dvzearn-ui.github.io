@@ -131,11 +131,12 @@ h3 {
   text-decoration: none;
 }
 
-.leaderboard-slot {
-  max-width: 1180px;
-  margin: 0.5rem auto 0;
-  padding: 0 1.25rem;
-  text-align: center;
+/* Let responsive ad units fill their container; a too-narrow parent makes
+   Google unable to pick a size. */
+.infeed-ad,
+.inarticle-ad,
+.sidebar-ad {
+  width: 100%;
 }
 
 /* ---------- hero ---------- */
@@ -204,14 +205,12 @@ h3 {
   min-width: 0;
 }
 
-.sidebar,
-.sidebar-left {
+.sidebar {
   display: none;
 }
 
 @media (min-width: 1101px) {
-  .sidebar,
-  .sidebar-left {
+  .sidebar {
     display: block;
     width: 300px;
     flex: none;
@@ -356,66 +355,22 @@ h3 {
   letter-spacing: 0.06em;
 }
 
-/* "Advertisement" disclosure label above each ad unit (AdSense policy) */
+/* "Advertisements" disclosure label above each ad unit (AdSense policy:
+   ads may only be labeled "Advertisements" or "Sponsored Links"). */
 .ad-label {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
   text-align: center;
   margin: 0 0 2px;
-  line-height: 1;
+  line-height: 1.2;
 }
 
-.leaderboard-slot .ad-placeholder {
-  min-height: 120px;
-}
-
-.infeed-ad .ad-placeholder {
-  min-height: 110px;
-}
-
-.anchor-slot .ad-placeholder {
-  min-height: 90px;
-  background: #fff;
-}
-
+/* Reserve space so a late-loading ad doesn't shift content (Core Web Vitals).
+   No fake ad styling: no border/background that could mimic content. */
 .sidebar-ad {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   min-height: 260px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  background: var(--bg-soft);
   margin-bottom: 1.25rem;
-}
-
-.sidebar-ad-small {
-  min-height: 130px;
-}
-
-/* sticky mobile anchor — visible on small screens */
-
-.anchor-slot {
-  display: block;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 20;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  padding: 0.5rem 1rem;
-  box-shadow: 0 -2px 8px rgba(27, 31, 35, 0.06);
-}
-
-@media (min-width: 1024px) {
-  .anchor-slot {
-    display: none;
-  }
 }
 
 /* ---------- sidebar ---------- */
@@ -485,7 +440,8 @@ h3 {
   box-shadow: var(--shadow);
 }
 
-.form-card h1 {
+.form-card h1,
+.form-card h2 {
   margin-top: 0;
 }
 
@@ -586,12 +542,6 @@ form textarea {
   background: var(--bg-soft);
 }
 
-.site-footer .footer-ad {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 1.25rem 1.25rem 0;
-}
-
 .site-footer .inner {
   max-width: 1180px;
   margin: 0 auto;
@@ -665,21 +615,6 @@ form textarea {
 .footer-nav a:hover {
   color: var(--accent);
   text-decoration: none;
-}
-
-.social {
-  display: inline-flex;
-  gap: 0.5rem;
-}
-
-.social a {
-  color: var(--text-muted);
-  font-size: 1.15rem;
-  padding: 0.25rem;
-}
-
-.social a:hover {
-  color: var(--accent);
 }
 
 .footer-bottom {

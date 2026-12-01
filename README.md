@@ -1,21 +1,33 @@
 # CodeHatch — The Developer Digest
 
-A professional React news/blog site with a Node.js backend and a complete set of monetization ad blocks (Google AdSense ready).
+A professional React blog/news site with a Node.js backend, **original editorial content**, and a policy-compliant Google AdSense integration.
 
-## Monetization ad blocks (in order on every page)
+## Content & AdSense policy
+
+The site is built to satisfy Google AdSense content and ad-placement policies:
+
+- **Original, substantial content.** Every article is original, written and reviewed by the CodeHatch editorial team — no scraped, syndicated, auto-generated, or placeholder text. No "lorem ipsum", no empty or under-construction pages.
+- **No misleading claims.** Factual, modest wording; no fabricated statistics, testimonials, or authors. See the editorial standards on the About page.
+- **Original images.** Hero/card images are original artwork hosted on this site (`frontend/public/images/*.svg`); no stock placeholders (e.g. no picsum.photos), no copied media.
+- **No ads on screens without publisher content.** Ads render only on substantial content pages. They are **not** shown on Contact, Privacy, Terms, About, 404/error, empty category filters, or loading screens, and nothing renders when no publisher ID is configured. Unknown URLs return HTTP 404. See `frontend/src/components/Layout.jsx` (`showAd`) and `frontend/src/lib/ads.jsx`.
+- **Clear ad labels, no misleading formatting.** Ads are labeled exactly **"Advertisements"**, kept visually separate from content, not adjacent to navigation or buttons, not styled to mimic content, no fake ad placeholders, no pop-ups/pop-unders, no auto-refresh, no click-encouragement. No ads in the header, footer, or anchor overlay; no left-rail ads; nothing above a title or before the first paragraph.
+- **Not more ads than content.** At most one in-article + one sidebar + occasional in-feed ad per page; content remains the focus. Reserved space avoids layout shift.
+- **No fabricated external links.** No social profiles we can't verify; third-party links only to real, relevant destinations.
+- **Required pages present and linked:** **About**, **Contact** (form), **Privacy Policy** (with Google AdSense/advertising-cookie disclosures, GDPR/CCPA, opt-outs, contact), **Terms of Service**.
+- **`ads.txt`.** `frontend/public/ads.txt` authorizes `google.com, pub-…, DIRECT, f08c47fec0942fa0`; keep it in sync with your AdSense publisher ID and ensure `/ads.txt` is served at the site root.
+- **Privacy / consent.** Advertising and cookie use are disclosed; ad personalization opt-outs are linked; non-essential cookies aren't required for reading. Where required by law, consent is obtained before non-essential advertising cookies (configure Google's consent message in the AdSense console).
+- **AdSense script hygiene.** The AdSense script is loaded **once**, only when a publisher ID is configured, and **lazily** only when an ad unit renders on a content page. No hardcoded publisher ID in HTML; `VITE_*` values are public (only the public publisher ID belongs there).
+
+## Monetization ad blocks (policy-compliant set)
 
 | Ad block | Where it appears |
 | --- | --- |
-| **Leaderboard** | Full-width banner at the top of every page (728×90 / 300×250 / 320×50) |
-| **Left sidebar (2 slots)** | Desktop left-rail banners at the top of the left column (300×600 / 300×250, plus a 300×300 slot) |
-| **Right sidebar (2 slots)** | Desktop right-rail banners — top slot (300×600 / 300×250) + second slot (300×300) |
-| **In-feed ads** | Between article cards on the homepage and blog list |
-| **In-article ads** | Fluid ads inside article content on every post (two placements) |
-| **Anchor ad** | Sticky banner at the bottom of the viewport on mobile |
-| **Footer ad** | Banner directly above the footer on all pages |
-| **Auto Ads** | Optional: Google Publisher's page-level ads via `VITE_GOOGLE_AUTO_ADS=true` |
+| **In-feed ads** | Occasionally between article cards on the homepage and blog list (only between real content, clearly labeled) |
+| **In-article ad** | One fluid ad mid-article on substantial posts (not before the first paragraph, not adjacent to controls) |
+| **Right sidebar (one slot)** | Desktop right-rail banner; content remains the focal point |
+| **Auto Ads** | Optional, configured in the **AdSense console** (not in code); exclude non-content pages |
 
-Each slot is defined in `frontend/src/lib/ads.js` (`AD_SLOTS`) and rendered by the reusable `AdUnit` component, which lazy-loads the ad only when it enters the viewport. All blocks render labeled placeholders in demo mode (no AdSense ID configured).
+Each slot is defined in `frontend/src/lib/ads.jsx` (`AD_SLOTS`) and rendered by the reusable `AdUnit` component, which lazy-loads the ad only when it enters the viewport and renders **nothing** when ads aren't enabled. Real AdSense numeric slot IDs must replace the `APP_*` placeholders for ads to fill.
 
 ## Setup
 
@@ -50,15 +62,18 @@ cd backend && npm start        # serves frontend/dist + API on http://localhost:
 
 ## Wiring up real ads
 
-1. Create a Google AdSense account at https://ads.google.com.
-2. Add your real IDs in a `.env` file in `frontend/`:
+1. Create a Google AdSense account at https://ads.google.com and ensure your site meets the [AdSense program policies](https://support.google.com/adsense/answer/48182) (original content, required pages, etc.).
+2. Add your **public** publisher ID in `.env` in `frontend/` (see `.env.example`):
 
    ```
    VITE_GOOGLE_ADS_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
-   VITE_GOOGLE_AUTO_ADS=true
    ```
-3. Replace the placeholder slot IDs in `frontend/src/lib/ads.js` with the AdSense slot IDs.
-4. Restart the dev server (or re-run `npm run build` + restart the backend).
+3. Replace the placeholder slot IDs in `frontend/src/lib/ads.jsx` with your real numeric AdSense slot IDs.
+4. Keep `frontend/public/ads.txt` in sync with the same `pub-…` ID; serve `/ads.txt`.
+5. Optionally enable **Auto Ads** in the AdSense console and exclude non-content pages; nothing extra is needed in code.
+6. Restart the dev server (or re-run `npm run build` + restart the backend).
+
+With no `VITE_GOOGLE_ADS_CLIENT`, no AdSense script loads and no ad slots render (demo mode); pages stand entirely on their own content.
 
 ## API (served by the backend)
 
@@ -73,14 +88,16 @@ cd backend && npm start        # serves frontend/dist + API on http://localhost:
 ## Project structure
 
 ```
-frontend/                    React app (Vite + React Router + vanilla CSS)
-frontend/src/lib/ads.js        AdSense integration + AdUnit component
-frontend/src/lib/articles.js   Sample content (single source of truth)
-frontend/src/lib/data.js       Fetch layer (backend API + sample fallback)
-frontend/src/components/       Header, Footer, ArticleCard, Sidebar, SidebarLeft, forms…
-frontend/src/pages/            Home, Blog, Article, About, Contact,
-                               Privacy, Terms, NotFound
-backend/server.js            Express server: static + JSON API
-backend/data/articles.json   Generated article data
+frontend/                       React app (Vite + React Router + vanilla CSS)
+frontend/src/lib/ads.jsx        AdSense integration + AdUnit component (policy-compliant)
+frontend/src/lib/articles.js    Original article content (single source of truth)
+frontend/src/lib/data.js        Fetch layer (backend API + sample fallback)
+frontend/public/images/         Original SVG artwork (no placeholder/stock images)
+frontend/public/ads.txt         AdSense authorized-sellers file
+frontend/public/404.html        404 fallback (SPA)
+frontend/src/components/        Header, Footer, ArticleCard, Sidebar, Layout, forms…
+frontend/src/pages/             Home, Blog, Article, About, Contact, Privacy, Terms, NotFound
+backend/server.js               Express server: static + JSON API (+404 for unknown routes)
+backend/data/articles.json      Generated article data
 backend/scripts/generate-articles.mjs
 ```

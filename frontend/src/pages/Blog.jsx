@@ -5,7 +5,7 @@ import { fetchArticles } from "../lib/data";
 import { CATEGORIES } from "../lib/articles";
 import ArticleCard from "../components/ArticleCard";
 import Sidebar from "../components/Sidebar";
-import SidebarLeft from "../components/SidebarLeft";
+import Layout from "../components/Layout";
 
 export default function Blog() {
   const [articles, setArticles] = useState([]);
@@ -39,40 +39,47 @@ export default function Blog() {
     setSearchParams(value === "All" ? {} : { category: value });
   };
 
+  // No ads on screens without publisher content: if a category filter yields
+  // no articles, this page is effectively empty, so ads are suppressed.
+  const hasContent = filtered.length > 0;
+
   return (
-    <Layout showAd={articles.length > 0}>
+    <Layout showAd={hasContent}>
       <main className="blog">
-      <div className="container">
-        <SidebarLeft showAd={articles.length > 0} />
-        <div className="content">
-          <h1>Blog</h1>
-          <nav className="filter-row" aria-label="Filter by category">
-            {["All", ...CATEGORIES].map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className={cat === category ? "filter active" : "filter"}
-                onClick={() => setCategory(cat)}
-              >
-                {cat}
-              </button>
+        <div className="container">
+          <div className="content">
+            <h1>Blog</h1>
+            <p className="muted blog-intro">
+              Original articles on web development. Browse everything or filter
+              by topic.
+            </p>
+            <nav className="filter-row" aria-label="Filter by category">
+              {["All", ...CATEGORIES].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={cat === category ? "filter active" : "filter"}
+                  onClick={() => setCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </nav>
+            {filtered.map((article, i) => (
+              <Fragment key={article.id}>
+                {i > 0 && i % 4 === 0 && (
+                  <AdUnit slot={AD_SLOTS.infeed} className="infeed-ad" />
+                )}
+                <ArticleCard article={article} />
+              </Fragment>
             ))}
-          </nav>
-          {filtered.map((article, i) => (
-            <Fragment key={article.id}>
-              {i > 0 && i % 3 === 0 && (
-                <AdUnit slot={AD_SLOTS.infeed} className="infeed-ad" placeholder="In-feed ad" />
-              )}
-              <ArticleCard article={article} />
-            </Fragment>
-          ))}
-          {!loading && filtered.length === 0 && (
-            <p className="muted">No posts in this category.</p>
-          )}
+            {!loading && filtered.length === 0 && (
+              <p className="muted">No posts in this category.</p>
+            )}
+          </div>
+          <Sidebar showAd={hasContent} />
         </div>
-        <Sidebar showAd={articles.length > 0} />
-      </div>
-    </main>
+      </main>
     </Layout>
   );
 }

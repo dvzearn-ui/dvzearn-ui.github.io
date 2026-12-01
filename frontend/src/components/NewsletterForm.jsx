@@ -44,9 +44,9 @@ export default function NewsletterForm() {
         required
       />
       <button type="submit" disabled={status.loading}>
-        {status.loading ? "Joining…" : "Join the digest"}
+        {status.loading ? "Subscribing…" : "Subscribe"}
       </button>
-      {status.ok && <p className="newsletter-ok">Welcome to the digest — you'll hear from us weekly.</p>}
+      {status.ok && <p className="newsletter-ok">Thanks — you're on the list.</p>}
       {status.err && <p className="newsletter-err">{status.err}</p>}
     </form>
   );

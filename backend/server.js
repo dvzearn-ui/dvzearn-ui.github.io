@@ -67,9 +67,34 @@ function logEntry(entry) {
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
 // SPA fallback: serve index.html for any unmatched GET — the client-side
-// router (React Router) handles paths like /blog and /article/:slug.
+// router (React Router) renders it. Unknown pages (not a known route, and not
+// an existing article slug) are served the SPA shell WITH a 404 status so
+// they aren't seen as real no-content pages; no ads render on them.
+const KNOWN_ROUTES = [
+  /^\/$/,
+  /^\/blog\/?$/,
+  /^\/about\/?$/,
+  /^\/contact\/?$/,
+  /^\/privacy\/?$/,
+  /^\/terms\/?$/,
+];
+
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "..", "frontend", "dist", "index.html"));
+  const p = req.path;
+  let known = KNOWN_ROUTES.some((re) => re.test(p));
+  const articleMatch = p.match(/^\/article\/([^/]+)\/?$/);
+  if (articleMatch) {
+    let slug = articleMatch[1];
+    try {
+      slug = decodeURIComponent(slug);
+    } catch {
+      // leave slug as-is
+    }
+    known = articles.some((a) => a.slug === slug);
+  }
+  res
+    .status(known ? 200 : 404)
+    .sendFile(path.join(__dirname, "..", "frontend", "dist", "index.html"));
 });
 
 app.listen(PORT, () => {

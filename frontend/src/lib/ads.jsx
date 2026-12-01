@@ -1,80 +1,56 @@
-// lib/ads.js — Google AdSense integration + ad block components.
+// lib/ads.jsx — Google AdSense integration + ad block components.
 //
-// Ad placements (see pages for usage):
-//   leaderboard — full-width banner at the top of every page
-//   sidebar     — desktop right-rail banner
-//   infeed      — in-flow ad between article cards (Home / Blog)
-//   inarticle   — fluid ad inside article content
-//   anchor      — sticky mobile banner at the bottom of the viewport
-//   footer      — banner above the footer on every page
+// Google AdSense policy-compliant placement (see pages for usage):
+//   sidebar     — one desktop right-rail banner; content stays focal
+//   infeed      — occasional in-flow ad between article cards, clearly labeled
+//   inarticle   — one fluid ad mid-article on substantial posts
+// No ads in the header or footer, none adjacent to navigation, none above a
+// title or before the first paragraph.
+// No ads on screens without publisher content, error/404, empty, navigation,
+// contact/privacy/terms, or private-communication pages; no pop-ups; no
+// auto-refresh; no misleading labels (ads are labeled "Advertisements"); no
+// fake ad placeholders. Ads are not served when no publisher ID is set.
 //
 // To go live: create a Google AdSense account and set in .env:
-//   VITE_GOOGLE_ADS_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
-//   VITE_GOOGLE_AUTO_ADS=true   (optional: enables Google Auto Ads)
-// Slot IDs can be set per slot below. Without a client, placeholder
-// "Ad Space" blocks render so the layout stays visible (demo mode).
+//   VITE_GOOGLE_ADS_CLIENT=ca-pub-XXXXXXXXXXXXXXXX  (your PUBLIC publisher ID;
+//     nothing secret belongs in a VITE_* value)
+// Replace the per-slot IDs below with your real numeric AdSense slot IDs.
+// Google Auto Ads, if used, is enabled in the AdSense console (not in code).
+// Keep frontend/public/ads.txt in sync with your publisher ID.
 
-import { useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 
-// Set VITE_GOOGLE_ADS_CLIENT in .env to override the default below.
+// Ads may render only when BOTH a publisher ID is configured (AD_ENABLED)
+// AND the current page allows advertising (AdsContext value; pages without
+// publisher content set it false via Layout showAd={false} / Sidebar
+// showAd={false}). Default true.
+export const AdsContext = createContext(true);
+
+// Set VITE_GOOGLE_ADS_CLIENT in .env to your PUBLIC AdSense publisher ID
+// (ca-pub-…). Nothing secret belongs in a VITE_* value. Unset → ads disabled.
 const AD_CLIENT =
   (import.meta.env.VITE_GOOGLE_ADS_CLIENT || "").trim();
-const AUTO_ADS = (import.meta.env.VITE_GOOGLE_AUTO_ADS || "").trim() === "true";
-const AD_ENABLED = Boolean(AD_CLIENT);
+// Whether real ads can be served. When false, no ad markup, no placeholder
+// ad blocks, no reserved ad space, and no AdSense script is loaded at all.
+export const AD_ENABLED = Boolean(AD_CLIENT);
 
 export const AD_SLOTS = {
-  leaderboard: {
-    slot: "APP_LEADERBOARD",
-    format: "auto",
-    size: ["300x250", "728x90", "320x50"],
-    desc: "Full-width banner at the top of the page.",
-  },
   sidebar: {
     slot: "APP_SIDEBAR",
     format: "display",
     size: ["300x600", "300x250"],
-    desc: "Desktop right-rail banner (top of the right column).",
-  },
-  sidebarSecondary: {
-    slot: "APP_SIDEBAR_RIGHT_2",
-    format: "display",
-    size: ["300x300", "300x250"],
-    desc: "Desktop right-rail banner (second slot, scrolls with page).",
-  },
-  sidebarLeft: {
-    slot: "APP_SIDEBAR_LEFT",
-    format: "display",
-    size: ["300x600", "300x250"],
-    desc: "Desktop left-rail banner (top of the left column).",
-  },
-  sidebarLeftSecondary: {
-    slot: "APP_SIDEBAR_LEFT_2",
-    format: "display",
-    size: ["300x300", "300x250"],
-    desc: "Desktop left-rail banner (second slot, scrolls with page).",
+    desc: "Desktop right-rail banner (one slot; content remains focal).",
   },
   infeed: {
     slot: "APP_INFEED",
     format: "fluid",
-    desc: "In-flow ad between article cards (AdSense in-feed ad).",
+    desc: "In-flow ad between article cards, clearly labeled.",
   },
   inarticle: {
     slot: "APP_INARTICLE",
     format: "fluid",
     layout: "in-article",
-    desc: "In-article ad inside article content.",
-  },
-  anchor: {
-    slot: "APP_ANCHOR",
-    format: "display",
-    size: ["320x50", "300x250"],
-    desc: "Sticky mobile banner at the bottom of the viewport.",
-  },
-  footer: {
-    slot: "APP_FOOTER",
-    format: "display",
-    size: ["300x250"],
-    desc: "Banner above the footer.",
+    desc: "In-article ad inside substantial article content.",
   },
 };
 
@@ -94,20 +70,15 @@ function loadAdsByGoogle() {
   document.head.appendChild(s);
 }
 
-// Startup hook: loads the AdSense script and (optionally) enables Auto Ads.
-export function runAutoAds() {
-  if (!AD_ENABLED) return;
-  loadAdsByGoogle();
-  if (AUTO_ADS) {
-    (window.adsbygoogle = window.adsbygoogle || []).push({
-      google_ad_client: AD_CLIENT,
-      enable_page_level_ads: true,
-    });
-  }
-}
-
 function renderAd(slotDef, { parent, display } = {}) {
   if (!AD_ENABLED) return;
+  // Load the AdSense script lazily, exactly once, and ONLY when an ad unit is
+  // actually rendered on a content page. Pages without publisher content
+  // never load it, so no ad can appear there. We do NOT push
+  // `enable_page_level_ads`: Google AdSense permits only one such push per
+  // page, and Auto Ads (if enabled) is controlled in the AdSense console,
+  // where non-content pages should be excluded.
+  loadAdsByGoogle();
   const el = document.createElement("ins");
   el.className = "adsbygoogle";
   el.style.display = display || "block";
@@ -128,33 +99,40 @@ function renderAd(slotDef, { parent, display } = {}) {
   }
 }
 
-// Thin "Advertisement" label shown above every live ad unit (AdSense policy).
+// "Advertisements" label shown above every live ad unit. Google AdSense
+// policy permits only the wording "Advertisements" or "Sponsored Links" for
+// ad labels; no other variations are allowed, and ads must be clearly
+// distinguishable from publisher content.
 export function AdLabel() {
   if (!AD_ENABLED) return null;
-  return <p className="ad-label">Advertisement</p>;
+  return <p className="ad-label">Advertisements</p>;
 }
 
 // Placeholder rendered while an ad is being placed / in demo mode.
-export function AdPlaceholder({ label = "Ad Space", style }) {
+// NOTE: AdUnit never renders this inside a live page — fake ad-looking
+// blocks could be mistaken for real ads and must not ship. It is exported
+// for development previews only.
+export function AdPlaceholder({ label = "Advertisements", style }) {
   return <div className="ad-placeholder" style={style}>{label}</div>;
 }
 
 // The reusable ad block component.
-//   <AdUnit slot={AD_SLOTS.leaderboard} display="block" />
+//   <AdUnit slot={AD_SLOTS.sidebar} display="block" />
 // Renders the ad markup when the host element enters the viewport
 // (lazy, so offscreen ads never mount).
 export function AdUnit({
   slot,
-  placeholder = "Ad Space",
   display,
   className,
   lazy = true,
 }) {
   const host = useRef(null);
   const fired = useRef(false);
+  const adsAllowed = useContext(AdsContext);
+  const active = AD_ENABLED && adsAllowed;
 
   useEffect(() => {
-    if (!AD_ENABLED || !slot || fired.current || typeof window === "undefined") return;
+    if (!active || !slot || fired.current || typeof window === "undefined") return;
     const el = host.current;
     if (!el) return;
 
@@ -182,12 +160,16 @@ export function AdUnit({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [slot, display, lazy]);
+  }, [slot, display, lazy, active]);
+
+  // When ads are not enabled / not allowed on this page, render nothing: no
+  // empty ad frames, no fake ad-looking placeholders, no reserved ad space.
+  // Pages must stand on their own publisher content.
+  if (!active) return null;
 
   return (
     <div ref={host} className={className}>
       <AdLabel />
-      {!AD_ENABLED && <AdPlaceholder label={placeholder} />}
     </div>
   );
 }
