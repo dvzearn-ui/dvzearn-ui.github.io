@@ -381,6 +381,11 @@ h3 {
   margin: 0 0 1.25rem;
 }
 
+/* 728x90 horizontal banners (left/right units) in the content flow */
+.banner-ad {
+  margin: 1.5rem 0;
+}
+
 /* ---------- sidebar ---------- */
 
 .sidebar-title {

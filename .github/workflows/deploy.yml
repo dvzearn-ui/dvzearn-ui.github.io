@@ -38,6 +38,8 @@ jobs:
           # Optional overrides of public AdsLab IDs (defaults in
           # frontend/src/lib/ads.jsx). Never add secrets as VITE_* values.
           VITE_ADSLAB_BANNER_UNIT: ${{ vars.VITE_ADSLAB_BANNER_UNIT }}
+          VITE_ADSLAB_LEFT_UNIT: ${{ vars.VITE_ADSLAB_LEFT_UNIT }}
+          VITE_ADSLAB_RIGHT_UNIT: ${{ vars.VITE_ADSLAB_RIGHT_UNIT }}
           VITE_ADSLAB_INTERSTITIAL_ID: ${{ vars.VITE_ADSLAB_INTERSTITIAL_ID }}
         run: npm run build
 

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AdUnit } from "../lib/ads";
+import { AdUnit, ADSLAB_UNITS } from "../lib/ads";
 import { fetchArticles } from "../lib/data";
 import ArticleCard from "../components/ArticleCard";
 import Sidebar from "../components/Sidebar";
@@ -64,6 +64,8 @@ export default function Home() {
                 <p className="muted">Loading stories…</p>
               )}
             </section>
+            {/* 728x90 banner between sections, below real content */}
+            <AdUnit unit={ADSLAB_UNITS.left} className="banner-ad" />
             <section className="latest">
               <h2>Latest stories</h2>
               {rest.map((article, i) => (
@@ -75,6 +77,7 @@ export default function Home() {
                 </Fragment>
               ))}
             </section>
+            <AdUnit unit={ADSLAB_UNITS.right} className="banner-ad" />
           </div>
           <Sidebar>
             <h3 className="sidebar-title">Most read this week</h3>

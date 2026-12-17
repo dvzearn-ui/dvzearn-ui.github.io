@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AdUnit } from "../lib/ads";
+import { AdUnit, ADSLAB_UNITS } from "../lib/ads";
 import { fetchArticles } from "../lib/data";
 import { CATEGORIES } from "../lib/articles";
 import ArticleCard from "../components/ArticleCard";
@@ -69,10 +69,16 @@ export default function Blog() {
               <Fragment key={article.id}>
                 {i > 0 && i % 4 === 0 && <AdUnit className="infeed-ad" />}
                 <ArticleCard article={article} />
+                {i === 1 && filtered.length > 4 && (
+                  <AdUnit unit={ADSLAB_UNITS.left} className="banner-ad" />
+                )}
               </Fragment>
             ))}
             {!loading && filtered.length === 0 && (
               <p className="muted">No posts in this category.</p>
+            )}
+            {filtered.length > 0 && (
+              <AdUnit unit={ADSLAB_UNITS.right} className="banner-ad" />
             )}
           </div>
           <Sidebar />

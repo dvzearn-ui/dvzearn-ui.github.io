@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { AdUnit } from "../lib/ads";
+import { AdUnit, ADSLAB_UNITS } from "../lib/ads";
 import { fetchArticle } from "../lib/data";
 import Sidebar from "../components/Sidebar";
 import Layout from "../components/Layout";
@@ -86,10 +86,12 @@ export default function Article() {
   const { title, image, category, author, authorRole, date, readingTime, excerpt, paragraphs } =
     article;
 
-  // In-article ad only for substantial articles, placed mid-content (never
+  // Ads only for substantial articles, spaced through the content (never
   // between the title and the first paragraph, never adjacent to controls).
-  const showInArticleAd = Array.isArray(paragraphs) && paragraphs.length >= 4;
-  const adAfter = 2; // insert after the third paragraph
+  const paragraphCount = Array.isArray(paragraphs) ? paragraphs.length : 0;
+  const showInArticleAd = paragraphCount >= 5;
+  const adAfter = 2; // 300x250 after the third paragraph
+  const wideAdAfter = 4; // 728x90 after the fifth paragraph
 
   return (
     <Layout>
@@ -118,8 +120,14 @@ export default function Article() {
                     {showInArticleAd && i === adAfter && (
                       <AdUnit className="inarticle-ad" />
                     )}
+                    {showInArticleAd && i === wideAdAfter && (
+                      <AdUnit unit={ADSLAB_UNITS.left} className="banner-ad" />
+                    )}
                   </Fragment>
                 ))}
+                {showInArticleAd && (
+                  <AdUnit unit={ADSLAB_UNITS.right} className="banner-ad" />
+                )}
               </div>
             </article>
           </div>

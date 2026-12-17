@@ -1,8 +1,9 @@
 // lib/ads.jsx — AdsLab integration + ad block components.
 //
 // Content-first ad placement (see pages for usage):
-//   infeed     — occasional in-flow ad between article cards, clearly labeled
-//   inarticle  — one ad mid-article on substantial posts
+//   primary    — 300x250 in-feed / in-article ad
+//   left       — 728x90 horizontal banner (top of the content flow)
+//   right      — 728x90 horizontal banner (bottom of the content flow)
 // No ads in the header or footer, none adjacent to navigation, none above a
 // title or before the first paragraph, and none on pages without publisher
 // content (404/error, contact, privacy, terms, about, empty lists, loading).
@@ -25,11 +26,24 @@ import { articles as sampleArticles } from "./articles";
 // it false via Layout showAd={false}). Default true.
 export const AdsContext = createContext(true);
 
-// Public AdsLab banner unit from the dashboard. Override with .env:
-//   VITE_ADSLAB_BANNER_UNIT=unit-xxxxxxxxx
-const ADSLAB_BANNER_UNIT = (
-  import.meta.env.VITE_ADSLAB_BANNER_UNIT || "unit-zqrrx2ayb"
-).trim();
+// Public AdsLab banner units from the dashboard (all are public IDs that ship
+// in the page source). Override with .env:
+//   VITE_ADSLAB_BANNER_UNIT / VITE_ADSLAB_LEFT_UNIT / VITE_ADSLAB_RIGHT_UNIT
+// `height` is the unit's served size, used to reserve space (no layout shift).
+export const ADSLAB_UNITS = {
+  primary: {
+    id: (import.meta.env.VITE_ADSLAB_BANNER_UNIT || "unit-zqrrx2ayb").trim(),
+    height: 250,
+  },
+  left: {
+    id: (import.meta.env.VITE_ADSLAB_LEFT_UNIT || "unit-s0bp3y513").trim(),
+    height: 90,
+  },
+  right: {
+    id: (import.meta.env.VITE_ADSLAB_RIGHT_UNIT || "unit-hzaxphikx").trim(),
+    height: 90,
+  },
+};
 const ADSLAB_BANNER_SRC = "https://serve.adslab.me/api/banner/js";
 
 // Public AdsLab interstitial placement from the dashboard. Override with:
@@ -53,7 +67,7 @@ const INTERSTITIAL_STATE_KEY = "codehatch_interstitial";
 
 // Whether ads can be served. When false, no ad markup, no reserved ad space,
 // and no ad script is loaded at all.
-export const AD_ENABLED = Boolean(ADSLAB_BANNER_UNIT);
+export const AD_ENABLED = Object.values(ADSLAB_UNITS).some((unit) => unit.id);
 
 let bannerScriptRequested = false;
 let containerCounter = 0;
@@ -73,11 +87,11 @@ function loadAdslabBannerScript() {
   document.head.appendChild(script);
 }
 
-function renderBanner(containerId) {
-  if (!AD_ENABLED || typeof window === "undefined") return;
+function renderBanner(unitId, containerId) {
+  if (!unitId || typeof window === "undefined") return;
   loadAdslabBannerScript();
   (window.adslab_banners = window.adslab_banners || []).push({
-    id: ADSLAB_BANNER_UNIT,
+    id: unitId,
     container: containerId,
   });
 }
@@ -90,21 +104,22 @@ export function AdLabel() {
 }
 
 // The reusable ad block component.
-//   <AdUnit className="infeed-ad" />
+//   <AdUnit />                       (primary 300x250)
+//   <AdUnit unit={ADSLAB_UNITS.left} />
 // Renders the AdsLab banner when the host element enters the viewport
 // (lazy, so offscreen ads never mount) and only on pages that allow ads.
-export function AdUnit({ className, lazy = true }) {
+export function AdUnit({ unit = ADSLAB_UNITS.primary, className, lazy = true }) {
   const host = useRef(null);
   const fired = useRef(false);
   const adsAllowed = useContext(AdsContext);
-  const active = AD_ENABLED && adsAllowed;
+  const active = AD_ENABLED && Boolean(unit?.id) && adsAllowed;
 
   // Stable unique container id for this instance (the AdsLab script matches
   // the queued entry to an element by id).
   const containerId = useRef(null);
   if (containerId.current === null) {
     containerCounter += 1;
-    containerId.current = `adslab-banner-${ADSLAB_BANNER_UNIT}-${containerCounter}`;
+    containerId.current = `adslab-banner-${unit.id}-${containerCounter}`;
   }
 
   useEffect(() => {
@@ -115,7 +130,7 @@ export function AdUnit({ className, lazy = true }) {
     const fire = () => {
       if (fired.current) return;
       fired.current = true;
-      renderBanner(containerId.current);
+      renderBanner(unit.id, containerId.current);
     };
 
     if (!lazy) {
@@ -136,7 +151,7 @@ export function AdUnit({ className, lazy = true }) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [active, lazy]);
+  }, [active, lazy, unit.id]);
 
   // When ads are not enabled / not allowed on this page, render nothing: no
   // empty ad frames, no fake ad-looking blocks, no reserved ad space. Pages
@@ -146,7 +161,11 @@ export function AdUnit({ className, lazy = true }) {
   return (
     <div ref={host} className={className}>
       <AdLabel />
-      <div id={containerId.current} className="adslab-container" />
+      <div
+        id={containerId.current}
+        className="adslab-container"
+        style={{ minHeight: unit.height }}
+      />
     </div>
   );
 }
