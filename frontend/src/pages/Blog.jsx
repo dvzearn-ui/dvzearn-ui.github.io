@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AdUnit, AD_SLOTS } from "../lib/ads";
+import { AdUnit } from "../lib/ads";
 import { fetchArticles } from "../lib/data";
 import { CATEGORIES } from "../lib/articles";
 import ArticleCard from "../components/ArticleCard";
@@ -67,9 +67,7 @@ export default function Blog() {
             </nav>
             {filtered.map((article, i) => (
               <Fragment key={article.id}>
-                {i > 0 && i % 4 === 0 && (
-                  <AdUnit slot={AD_SLOTS.infeed} className="infeed-ad" />
-                )}
+                {i > 0 && i % 4 === 0 && <AdUnit className="infeed-ad" />}
                 <ArticleCard article={article} />
               </Fragment>
             ))}
@@ -77,7 +75,7 @@ export default function Blog() {
               <p className="muted">No posts in this category.</p>
             )}
           </div>
-          <Sidebar showAd={hasContent} />
+          <Sidebar />
         </div>
       </main>
     </Layout>

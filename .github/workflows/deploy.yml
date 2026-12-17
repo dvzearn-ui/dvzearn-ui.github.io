@@ -35,8 +35,9 @@ jobs:
       - name: Build
         working-directory: frontend
         env:
-          VITE_GOOGLE_ADS_CLIENT: ${{ vars.VITE_GOOGLE_ADS_CLIENT || 'ca-pub-7510332808716092' }}
-          VITE_GOOGLE_AUTO_ADS: ${{ vars.VITE_GOOGLE_AUTO_ADS || 'true' }}
+          # Optional override of the public AdsLab banner unit (default is in
+          # frontend/src/lib/ads.jsx). Never add secrets as VITE_* values.
+          VITE_ADSLAB_BANNER_UNIT: ${{ vars.VITE_ADSLAB_BANNER_UNIT }}
         run: npm run build
 
       - name: Upload Pages artifact

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AdUnit, AD_SLOTS } from "../lib/ads";
+import { AdUnit } from "../lib/ads";
 import { fetchArticles } from "../lib/data";
 import ArticleCard from "../components/ArticleCard";
 import Sidebar from "../components/Sidebar";
@@ -70,15 +70,13 @@ export default function Home() {
                 <Fragment key={article.id}>
                   {/* In-feed ads only between real content, clearly labeled,
                       never on an empty screen, and never more ads than content. */}
-                  {i > 0 && i % 4 === 0 && (
-                    <AdUnit slot={AD_SLOTS.infeed} className="infeed-ad" />
-                  )}
+                  {i > 0 && i % 4 === 0 && <AdUnit className="infeed-ad" />}
                   <ArticleCard article={article} />
                 </Fragment>
               ))}
             </section>
           </div>
-          <Sidebar showAd={hasContent}>
+          <Sidebar>
             <h3 className="sidebar-title">Most read this week</h3>
             <ul className="sidebar-list">
               {articles.slice(0, 3).map((article) => (

@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 
-// 404 page. No ads are served on error screens (Google AdSense policy:
-// no ads on screens without publisher content / error pages). Full
-// navigation and footer (incl. Privacy / Terms) remain available.
+// 404 page. No ads are served on error screens (no ads on screens without
+// publisher content / error pages). Full navigation and footer (incl.
+// Privacy / Terms) remain available.
 export default function NotFound() {
   useEffect(() => {
     document.title = "404 — Page not found";

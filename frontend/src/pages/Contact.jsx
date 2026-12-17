@@ -4,8 +4,8 @@ import ContactForm from "../components/ContactForm";
 import Sidebar from "../components/Sidebar";
 import Layout from "../components/Layout";
 
-// Contact page. No ads are served here (Google AdSense: no ads on screens
-// where private communication is the primary focus).
+// Contact page. No ads are served here: no ads on screens where private
+// communication is the primary focus.
 export default function Contact() {
   useEffect(() => {
     document.title = "Contact — CodeHatch";
@@ -45,7 +45,7 @@ export default function Contact() {
             </p>
           </section>
         </div>
-        <Sidebar showAd={false}>
+        <Sidebar>
           <h3 className="sidebar-title">Quick links</h3>
           <ul className="sidebar-list">
             <li>

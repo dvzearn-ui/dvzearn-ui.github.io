@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import NewsletterForm from "./NewsletterForm";
 
 // Footer navigation. No ads are placed inside the footer or adjacent to
-// footer navigation links (Google AdSense ad placement policy).
+// footer navigation links (ad placement policy).
 // No external links to social profiles are rendered: we don't link to
 // accounts we can't verify ("linking to content that doesn't exist").
 const footerLinks = [

@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 
-// Privacy Policy. No ads are served on this page (Google AdSense policy:
-// ads belong on pages with substantial publisher content). This policy
-// discloses data practices, advertising, and cookies as required.
+// Privacy Policy. No ads are served on this page: ads belong on pages with
+// substantial publisher content. This policy discloses data practices,
+// advertising, and cookies.
 export default function Privacy() {
   useEffect(() => {
     document.title = "Privacy Policy — CodeHatch";
@@ -43,12 +43,12 @@ export default function Privacy() {
             </li>
             <li>
               <strong>Advertising and measurement data.</strong> When
-              advertising is enabled, our advertising partner (Google AdSense,
-              operated by Google) and its partners may collect information to
-              serve and measure ads, including cookie identifiers, web beacon
-              data, device and browser information, and IP address, and may
-              combine it with information from other sites you visit. We do not
-              control that processing; it is governed by Google's policies.
+              advertising is enabled, our advertising provider (AdsLab,
+              adslab.me) and its advertising partners may collect information
+              to serve and measure ads, such as cookie or local-storage
+              identifiers, device and browser information, and IP address, and
+              may use it across sites you visit. We don't control that
+              processing; it is governed by the provider's policies.
             </li>
             <li>
               <strong>Technical data.</strong> Our server may log basic
@@ -62,45 +62,37 @@ export default function Privacy() {
           <p>
             CodeHatch does not set first-party cookies for core reading, and
             reading articles requires no account. When advertising is enabled,
-            Google AdSense and its partners may set cookies and use similar
-            technologies (such as web beacons, pixels, and local storage) on
-            your device, and may read your IP address, to serve ads, measure
-            ad performance, prevent fraud, and — where you consent — personalize
-            ads. See below for your choices.
+            AdsLab and its advertising partners may set cookies or use similar
+            technologies (such as local storage, web beacons, and pixels) on
+            your device, and may read your IP address, to serve ads, measure ad
+            performance, prevent fraud, and personalize ads where permitted.
+            See below for your choices.
           </p>
 
-          <h2>Advertising — Google AdSense</h2>
+          <h2>Advertising</h2>
           <p>
-            We use Google AdSense to serve advertising on pages with original
-            content. Google, as a third-party vendor, uses cookies — including
-            the DoubleClick cookie — and other technologies to serve ads based
-            on your prior visits to this site and other sites on the Internet.
-            Google's use of advertising cookies enables it and its partners to
-            serve ads to you based on your visits to this site and/or other
-            sites on the Internet. Ads are clearly labeled "Advertisements"
-            and kept separate from editorial content.
+            We use AdsLab (adslab.me) to serve advertising on pages with
+            original content. Ads are shown in an embedded frame provided by
+            AdsLab, and the ad request includes the address of the page you are
+            viewing so the ad can be matched to it. AdsLab and its advertising
+            partners may use cookies, local storage, and device or browser
+            information to deliver and measure ads. The ad frame is operated by
+            AdsLab, so we cannot read the data collected inside it. Ads are
+            clearly labeled "Advertisements" and kept separate from editorial
+            content.
           </p>
           <p>
-            You can learn how Google uses data from sites that use its
-            services, and control ad personalization, at:
+            AdsLab's data practices are governed by its own policies; see{" "}
+            <a href="https://adslab.me/" target="_blank" rel="noreferrer noopener">
+              adslab.me
+            </a>
+            {" "}for its current privacy and advertising terms.
+          </p>
+          <p>
+            You can limit personalized advertising through industry opt-out
+            tools and your browser settings:
           </p>
           <ul>
-            <li>
-              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer noopener">
-                How Google uses information from sites or apps that use our services
-              </a>
-            </li>
-            <li>
-              <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer noopener">
-                Google advertising technologies
-              </a>
-            </li>
-            <li>
-              <a href="https://adssettings.google.com" target="_blank" rel="noreferrer noopener">
-                Google Ads Settings
-              </a>{" "}
-              (formerly Google Ads Settings at google.com/settings/ads)
-            </li>
             <li>
               <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer noopener">
                 www.aboutads.info
@@ -113,18 +105,10 @@ export default function Privacy() {
               </a>{" "}
               (European ad choices)
             </li>
-            <li>
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer noopener">
-                Google Privacy Policy
-              </a>
-            </li>
           </ul>
           <p>
-            You can opt out of personalized advertising, or use non-personalized
-            ads, through the links above and through your browser settings;
-            disabling advertising cookies does not prevent the site from
-            working. Our advertising partner complies with applicable
-            advertising regulations; see Google's AdSense policies for details.
+            Disabling advertising cookies does not prevent the site from
+            working.
           </p>
 
           <h2>Consent and your region</h2>
@@ -144,7 +128,7 @@ export default function Privacy() {
           <ul>
             <li>To respond to your contact requests and manage your newsletter subscription.</li>
             <li>To operate, secure, and improve the site.</li>
-            <li>To serve and measure advertising through Google AdSense, consistent with your choices.</li>
+            <li>To serve and measure advertising through AdsLab, consistent with your choices.</li>
           </ul>
           <p>
             We do not sell your personal information. We don't use your contact
@@ -153,8 +137,8 @@ export default function Privacy() {
 
           <h2>Sharing</h2>
           <p>
-            We share information only as needed: with Google AdSense to serve
-            ads (advertising data, not your contact messages), with service
+            We share information only as needed: with AdsLab to serve ads
+            (advertising data, not your contact messages), with service
             providers that help us operate the site, or when required by law.
             We don't share your contact form messages with advertisers.
           </p>
@@ -163,7 +147,7 @@ export default function Privacy() {
           <p>
             Contact messages and newsletter records are kept only as long as
             needed to respond and manage the subscription, and can be removed
-            on request. Advertising data is controlled by Google under its
+            on request. Advertising data is controlled by AdsLab under its
             policies.
           </p>
 
@@ -178,8 +162,8 @@ export default function Privacy() {
           <p>
             <strong>California residents (CCPA/CPRA):</strong> We do not sell
             your personal information. Advertising data may be shared with
-            Google AdSense as described above, and you can opt out of
-            personalized advertising as described above. You have the right to
+            AdsLab as described above, and you can opt out of personalized
+            advertising as described above. You have the right to
             know, access, correct, delete, and not be discriminated against;
             contact us to exercise it.
           </p>

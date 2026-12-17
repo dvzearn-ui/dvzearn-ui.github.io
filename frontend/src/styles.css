@@ -131,11 +131,8 @@ h3 {
   text-decoration: none;
 }
 
-/* Let responsive ad units fill their container; a too-narrow parent makes
-   Google unable to pick a size. */
 .infeed-ad,
-.inarticle-ad,
-.sidebar-ad {
+.inarticle-ad {
   width: 100%;
 }
 
@@ -333,9 +330,7 @@ h3 {
 }
 
 .inarticle-ad {
-  min-height: 120px;
   margin: 1.5rem 0;
-  text-align: center;
 }
 
 /* ---------- ad blocks ---------- */
@@ -366,11 +361,24 @@ h3 {
   line-height: 1.2;
 }
 
-/* Reserve space so a late-loading ad doesn't shift content (Core Web Vitals).
-   No fake ad styling: no border/background that could mimic content. */
-.sidebar-ad {
-  min-height: 260px;
-  margin-bottom: 1.25rem;
+/* Reserve space so the late-loading ad doesn't shift content (Core Web
+   Vitals). The AdsLab unit is 300x250; center it and never let it overflow
+   small screens. No fake ad styling that could mimic content. */
+.adslab-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 250px;
+  overflow: hidden;
+}
+
+.adslab-container iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+.infeed-ad {
+  margin: 0 0 1.25rem;
 }
 
 /* ---------- sidebar ---------- */

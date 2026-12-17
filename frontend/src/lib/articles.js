@@ -2,7 +2,7 @@
 // This file is the single source of truth; backend/data/articles.json is
 // generated from it by backend/scripts/generate-articles.mjs.
 //
-// Content policy notes (Google AdSense):
+// Content policy notes:
 //   - Every article is original, written and reviewed by the CodeHatch
 //     editorial team; nothing is scraped, syndicated, or auto-generated.
 //   - No placeholder text, no "lorem ipsum", no fabricated testimonials.

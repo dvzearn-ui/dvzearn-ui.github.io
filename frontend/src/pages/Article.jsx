@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { AdUnit, AD_SLOTS, AD_ENABLED } from "../lib/ads";
+import { AdUnit } from "../lib/ads";
 import { fetchArticle } from "../lib/data";
 import Sidebar from "../components/Sidebar";
 import Layout from "../components/Layout";
@@ -115,10 +115,8 @@ export default function Article() {
                 {paragraphs.map((para, i) => (
                   <Fragment key={i}>
                     <p>{para}</p>
-                    {showInArticleAd && i === adAfter && AD_ENABLED && (
-                      <div className="inarticle-ad">
-                        <AdUnit slot={AD_SLOTS.inarticle} display="block" />
-                      </div>
+                    {showInArticleAd && i === adAfter && (
+                      <AdUnit className="inarticle-ad" />
                     )}
                   </Fragment>
                 ))}

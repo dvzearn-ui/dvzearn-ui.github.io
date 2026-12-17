@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 
-// Terms of Service. No ads on this page (Google AdSense policy).
+// Terms of Service. No ads on this page (no ads on non-content screens).
 export default function Terms() {
   useEffect(() => {
     document.title = "Terms of Service — CodeHatch";
@@ -54,8 +54,8 @@ export default function Terms() {
 
           <h2>Advertising</h2>
           <p>
-            The site is ad-supported. Advertisements are served by Google
-            AdSense and other partners, are clearly labeled, and are separate
+            The site is ad-supported. Advertisements are served by AdsLab and
+            its partners, are clearly labeled, and are separate
             from editorial content. We don't endorse advertisers, and ad
             content isn't ours. See our Privacy Policy for advertising and
             cookie disclosures.

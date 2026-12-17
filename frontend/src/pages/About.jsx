@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Layout from "../components/Layout";
 
-// About page. No ads are served on this page (Google AdSense: keep the
-// focal point on publisher content; reserve advertising for content pages).
+// About page. No ads are served on this page: keep the focal point on
+// publisher content and reserve advertising for content pages.
 export default function About() {
   useEffect(() => {
     document.title = "About CodeHatch";
@@ -61,7 +61,7 @@ export default function About() {
           <h2>How this site stays free</h2>
           <p>
             CodeHatch is a free, ad-supported site. Advertising is served by
-            Google AdSense on pages with substantial original content, with ads
+            AdsLab (adslab.me) on pages with substantial original content, with ads
             clearly labeled and kept separate from editorial content. We don't
             ask readers to click ads, we don't place ads to imitate navigation
             or other site features, and we keep the number of ads on a page
@@ -85,10 +85,10 @@ export default function About() {
           <p>
             CodeHatch is built with React, Vite, React Router, and vanilla CSS
             on the frontend, and a small Node.js + Express JSON API on the
-            backend. Advertising is integrated through Google AdSense.
+            backend. Advertising is integrated through AdsLab.
           </p>
         </div>
-        <Sidebar showAd={false}>
+        <Sidebar>
           <p className="muted">
             <Link to="/blog">Browse the blog →</Link>
           </p>

@@ -8,8 +8,7 @@ const navItems = [
 ];
 
 // Site header holds navigation only. No ads are placed inside the header or
-// adjacent to navigation links (Google AdSense ad placement policy); the
-// optional leaderboard ad lives in Layout, below the header, above content.
+// adjacent to navigation links (ad placement policy).
 export default function Header() {
   return (
     <header className="site-header">
