@@ -32,7 +32,7 @@ The integration lives in `frontend/src/lib/ads.jsx`:
 
 `AdUnit` lazy-loads the ad when its container enters the viewport and renders **nothing** when ads are disabled or the page doesn't allow ads. `AdsContext` (set by `Layout showAd`) gates advertising per page.
 
-**Interstitial ads** (AdsLab SDK) are not wired in yet: they need the SDK snippet and placement IDs from the AdsLab dashboard.
+**Interstitial ads** use the AdsLab SDK (`https://adslab.me/api/sdk.js`, `showint_adslab()`), rendered by `InterstitialAds` in `App.jsx` with `window.ADSLAB_INT` / `window.ADSLAB_USER` configured from `ads.jsx`. They are frequency-capped: never on first load, never on non-content pages (404, contact, privacy, unknown article slugs), at most once every 5 minutes, and 3 per browsing session. Caps live in `ads.jsx` (`INTERSTITIAL_*`).
 
 ## Setup
 

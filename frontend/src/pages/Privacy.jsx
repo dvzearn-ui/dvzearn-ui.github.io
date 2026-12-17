@@ -72,14 +72,31 @@ export default function Privacy() {
           <h2>Advertising</h2>
           <p>
             We use AdsLab (adslab.me) to serve advertising on pages with
-            original content. Ads are shown in an embedded frame provided by
-            AdsLab, and the ad request includes the address of the page you are
-            viewing so the ad can be matched to it. AdsLab and its advertising
-            partners may use cookies, local storage, and device or browser
-            information to deliver and measure ads. The ad frame is operated by
-            AdsLab, so we cannot read the data collected inside it. Ads are
-            clearly labeled "Advertisements" and kept separate from editorial
-            content.
+            original content, in two forms: banner ads shown in an embedded
+            frame, and occasional full-screen interstitial ads shown between
+            pages. For both, the ad request sent to AdsLab includes the address
+            of the page you are viewing, your device type, and an anonymous
+            reader identifier (see below). AdsLab's servers also detect your IP
+            address and country as part of serving and measuring ads. AdsLab and
+            its advertising partners may use cookies, local storage, and device
+            or browser information to deliver and measure ads. The ad frame is
+            operated by AdsLab, so we cannot read the data collected inside it.
+            Ads are clearly labeled "Advertisements" and kept separate from
+            editorial content.
+          </p>
+          <p>
+            <strong>Anonymous reader identifier.</strong> Because the site has
+            no accounts, we generate a random identifier the first time you
+            visit and store it in your browser's local storage. It is sent to
+            AdsLab to attribute ad views and is not linked to your name, email,
+            or other identity. You can delete it at any time by clearing site
+            data in your browser.
+          </p>
+          <p>
+            Interstitial ads are frequency-capped: they never appear on your
+            first page load, never on pages without content (such as error or
+            contact pages), at most once every few minutes, and a limited
+            number of times per browsing session.
           </p>
           <p>
             AdsLab's data practices are governed by its own policies; see{" "}
