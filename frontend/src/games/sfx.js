@@ -89,6 +89,46 @@ export function playButtonPress(count) {
   }
 }
 
+// Wake the Cat: a two-part "meow" that gets lower as the cat gets angrier.
+export function playMeow(level = 0) {
+  const base = 520 - Math.min(level * 22, 180);
+  tone({ freq: base, endFreq: base * 1.5, duration: 0.18, type: "triangle", volume: 0.07 });
+  tone({
+    freq: base * 1.5,
+    endFreq: base * 0.8,
+    duration: 0.22,
+    type: "triangle",
+    volume: 0.06,
+    when: 0.16,
+  });
+}
+
+// A short burst of filtered noise: the cat hiss.
+export function playHiss() {
+  if (isSfxMuted()) return;
+  const ctx = getContext();
+  if (!ctx) return;
+  const duration = 0.45;
+  const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  const filter = ctx.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = 1500;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.08, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+  source.connect(filter).connect(gain).connect(ctx.destination);
+  source.start();
+}
+
+// A low, contented rumble for backing away safely.
+export function playPurr() {
+  tone({ freq: 72, endFreq: 58, duration: 0.5, type: "sawtooth", volume: 0.03 });
+}
+
 // The button dodging your cursor.
 export function playButtonDodge() {
   tone({ freq: 300, endFreq: 640, duration: 0.09, type: "sine", volume: 0.05 });

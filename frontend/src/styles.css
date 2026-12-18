@@ -951,3 +951,81 @@ a.game-card:hover {
   transform: scale(0.9);
   cursor: default;
 }
+
+/* Wake the Cat */
+.game-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cat-stage {
+  border: none;
+  background: none;
+  padding: 0;
+  width: min(280px, 100%);
+  cursor: pointer;
+}
+
+.cat-stage:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+
+.cat-face {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cat-face.sleeping {
+  animation: cat-breathe 3s ease-in-out infinite;
+}
+
+.cat-face.attacked {
+  animation: cat-shake 0.45s ease;
+}
+
+@keyframes cat-breathe {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes cat-shake {
+  20% {
+    transform: translate(-8px, 4px) rotate(-3deg);
+  }
+  40% {
+    transform: translate(8px, -4px) rotate(3deg);
+  }
+  60% {
+    transform: translate(-6px, 2px) rotate(-2deg);
+  }
+  80% {
+    transform: translate(6px, -2px) rotate(2deg);
+  }
+}
+
+.danger-meter {
+  width: min(320px, 100%);
+  height: 10px;
+  margin-top: 0.75rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.danger-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+  transition: width 0.2s ease;
+}
+
+.danger-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0.35rem 0 0.5rem;
+}

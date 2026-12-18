@@ -2,6 +2,7 @@
 // the ones that only have a card for now.
 import PressTheButton from "./PressTheButton";
 import BubbleWrap from "./BubbleWrap";
+import WakeTheCat from "./WakeTheCat";
 
 export const GAMES = [
   {
@@ -22,8 +23,8 @@ export const GAMES = [
     slug: "wake-the-cat",
     title: "Wake the Cat",
     emoji: "🐱",
-    tagline: "Poke the cat. Regret it.",
-    soon: true,
+    tagline: "Poke the cat. Bank your points before it snaps.",
+    component: WakeTheCat,
   },
   {
     slug: "claw-machine",
