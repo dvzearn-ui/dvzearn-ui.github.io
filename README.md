@@ -13,7 +13,7 @@ The home page is the arcade hub. Games live in `frontend/src/games/` and are lis
 | Wake the Cat | Playable |
 | Claw Machine | Playable |
 | Emoji Rebus | Playable |
-| Parking Perfection | Coming soon |
+| Parking Perfection | Playable |
 
 To add a game: create a component in `frontend/src/games/`, add it to `GAMES` with a slug, emoji and tagline, and it appears on the hub automatically.
 

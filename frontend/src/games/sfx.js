@@ -89,6 +89,11 @@ export function playButtonPress(count) {
   }
 }
 
+// Parking Perfection: a low thud when the car kisses a wall.
+export function playBump() {
+  tone({ freq: 90, endFreq: 45, duration: 0.18, type: "square", volume: 0.05 });
+}
+
 // Generic quiz feedback: a happy little triad, or a flat "nope".
 export function playCorrect() {
   [523, 659, 784].forEach((freq, i) =>

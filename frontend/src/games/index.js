@@ -5,6 +5,7 @@ import BubbleWrap from "./BubbleWrap";
 import WakeTheCat from "./WakeTheCat";
 import ClawMachine from "./ClawMachine";
 import EmojiRebus from "./EmojiRebus";
+import ParkingPerfection from "./ParkingPerfection";
 
 export const GAMES = [
   {
@@ -47,7 +48,7 @@ export const GAMES = [
     title: "Parking Perfection",
     emoji: "🚗",
     tagline: "Parallel parking, but bouncy.",
-    soon: true,
+    component: ParkingPerfection,
   },
 ];
 
