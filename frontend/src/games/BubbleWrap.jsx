@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { playBubblePop } from "./sfx";
 
 const COLS = 10;
 const ROWS = 8;
@@ -11,8 +12,9 @@ export default function BubbleWrap() {
   const count = popped.filter(Boolean).length;
 
   const pop = (index) => {
+    if (popped[index]) return;
+    playBubblePop();
     setPopped((sheet) => {
-      if (sheet[index]) return sheet;
       const next = [...sheet];
       next[index] = true;
       return next;

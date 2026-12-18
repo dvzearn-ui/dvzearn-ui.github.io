@@ -79,6 +79,17 @@ const KNOWN_ROUTES = [
   /^\/terms\/?$/,
 ];
 
+// Arcade slugs (keep in sync with frontend/src/games/index.js). Only real
+// games get a 200; unknown game URLs get a 404.
+const GAME_SLUGS = new Set([
+  "dont-press-the-button",
+  "bubble-wrap",
+  "wake-the-cat",
+  "claw-machine",
+  "emoji-rebus",
+  "parking-perfection",
+]);
+
 app.get("*", (req, res) => {
   const p = req.path;
   let known = KNOWN_ROUTES.some((re) => re.test(p));
@@ -91,6 +102,10 @@ app.get("*", (req, res) => {
       // leave slug as-is
     }
     known = articles.some((a) => a.slug === slug);
+  }
+  const gameMatch = p.match(/^\/games\/([^/]+)\/?$/);
+  if (gameMatch) {
+    known = GAME_SLUGS.has(gameMatch[1]);
   }
   res
     .status(known ? 200 : 404)

@@ -843,6 +843,22 @@ a.game-card:hover {
   margin: 0;
 }
 
+.sfx-toggle {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.sfx-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .game-score {
   text-align: center;
   font-size: 1.05rem;

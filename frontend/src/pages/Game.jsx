@@ -1,14 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Layout from "../components/Layout";
 import Sidebar from "../components/Sidebar";
 import SidebarLeft from "../components/SidebarLeft";
 import { AdUnit, ADSLAB_UNITS } from "../lib/ads";
 import { getGame } from "../games";
+import { isSfxMuted, setSfxMuted } from "../games/sfx";
 
 export default function Game() {
   const { slug } = useParams();
   const game = getGame(slug);
+  const [muted, setMuted] = useState(isSfxMuted);
 
   useEffect(() => {
     document.title = game
@@ -16,8 +18,29 @@ export default function Game() {
       : "Game not found — CodeHatch Arcade";
   }, [game]);
 
-  // Unknown or not-yet-built game: no ads on this no-content screen.
-  if (!game || !game.component) {
+  // Not-yet-built game: a real page, but no ads on an under-construction screen.
+  if (game && !game.component) {
+    return (
+      <Layout showAd={false}>
+        <main className="game-page">
+          <div className="container">
+            <div className="content">
+              <h1>
+                <span aria-hidden="true">{game.emoji}</span> {game.title}
+              </h1>
+              <p>
+                This one is still being built. Check back later, or head to the{" "}
+                <Link to="/">arcade</Link> for the games that already work.
+              </p>
+            </div>
+          </div>
+        </main>
+      </Layout>
+    );
+  }
+
+  // Unknown game: no ads on this no-content screen.
+  if (!game) {
     return (
       <Layout showAd={false}>
         <main className="game-page">
@@ -25,7 +48,7 @@ export default function Game() {
             <div className="content">
               <h1>Game not found</h1>
               <p>
-                That game doesn't exist (yet). Head back to the{" "}
+                That game doesn't exist. Head back to the{" "}
                 <Link to="/">arcade</Link> and pick something else.
               </p>
             </div>
@@ -54,6 +77,18 @@ export default function Game() {
                   <span aria-hidden="true">{game.emoji}</span> {game.title}
                 </h1>
                 <p className="muted">{game.tagline}</p>
+                <button
+                  type="button"
+                  className="sfx-toggle"
+                  aria-pressed={!muted}
+                  onClick={() => {
+                    const next = !muted;
+                    setSfxMuted(next);
+                    setMuted(next);
+                  }}
+                >
+                  {muted ? "🔇 Sound off" : "🔊 Sound on"}
+                </button>
               </header>
               <GameComponent />
             </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { playButtonDodge, playButtonPress, playReset } from "./sfx";
 
 const MESSAGES = [
   "Do not press this button.",
@@ -32,6 +33,7 @@ export default function PressTheButton() {
   const handleHover = () => {
     // After enough presses the button gets shy and tries to escape.
     if (!startsDodging || Math.random() > 0.45) return;
+    playButtonDodge();
     const range = Math.min(24 + presses * 3, 110);
     setOffset({
       x: (Math.random() - 0.5) * range,
@@ -40,6 +42,7 @@ export default function PressTheButton() {
   };
 
   const reset = () => {
+    playReset();
     setPresses(0);
     setOffset({ x: 0, y: 0 });
   };
@@ -55,6 +58,7 @@ export default function PressTheButton() {
         style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})` }}
         onMouseEnter={handleHover}
         onClick={() => {
+          playButtonPress(presses);
           setPresses((count) => count + 1);
           setOffset({ x: 0, y: 0 });
         }}
