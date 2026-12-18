@@ -3,6 +3,7 @@
 import PressTheButton from "./PressTheButton";
 import BubbleWrap from "./BubbleWrap";
 import WakeTheCat from "./WakeTheCat";
+import ClawMachine from "./ClawMachine";
 
 export const GAMES = [
   {
@@ -31,7 +32,7 @@ export const GAMES = [
     title: "Claw Machine",
     emoji: "🧸",
     tagline: "It's rigged. You know it's rigged.",
-    soon: true,
+    component: ClawMachine,
   },
   {
     slug: "emoji-rebus",

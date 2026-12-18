@@ -89,6 +89,25 @@ export function playButtonPress(count) {
   }
 }
 
+// Claw Machine: a mechanical whir while the claw moves, a metallic grab,
+// a sad slide whistle on a slip, and a coin ding.
+export function playClawWhir() {
+  tone({ freq: 110, endFreq: 88, duration: 0.5, type: "square", volume: 0.025 });
+}
+
+export function playClawGrab() {
+  tone({ freq: 900, endFreq: 300, duration: 0.05, type: "square", volume: 0.05 });
+}
+
+export function playSlipWhistle() {
+  tone({ freq: 700, endFreq: 160, duration: 0.35, type: "sine", volume: 0.06 });
+}
+
+export function playCoin() {
+  tone({ freq: 1046, duration: 0.07, type: "square", volume: 0.04 });
+  tone({ freq: 1568, duration: 0.12, type: "square", volume: 0.035, when: 0.07 });
+}
+
 // Wake the Cat: a two-part "meow" that gets lower as the cat gets angrier.
 export function playMeow(level = 0) {
   const base = 520 - Math.min(level * 22, 180);
