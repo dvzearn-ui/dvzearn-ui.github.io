@@ -1,6 +1,18 @@
-# CodeHatch — The Developer Digest
+# CodeHatch Arcade
 
-A professional React blog/news site with a Node.js backend, **original editorial content**, and a content-first **AdsLab** advertising integration.
+A React mini-games site (plus a developer blog) with a Node.js backend, **original editorial content**, and a content-first **AdsLab** advertising integration.
+
+## The arcade
+
+The home page is the arcade hub. Games live in `frontend/src/games/` and are listed in `frontend/src/games/index.js` (`GAMES`); each playable game is routed at `/games/:slug` by `frontend/src/pages/Game.jsx`.
+
+| Game | Status |
+| --- | --- |
+| Don't Press the Button | Playable |
+| Bubble Wrap | Playable |
+| Wake the Cat, Claw Machine, Emoji Rebus, Parking Perfection | Coming soon |
+
+To add a game: create a component in `frontend/src/games/`, add it to `GAMES` with a slug, emoji and tagline, and it appears on the hub automatically.
 
 ## Content & advertising standards
 

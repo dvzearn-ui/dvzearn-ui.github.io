@@ -8,6 +8,7 @@ import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
+import Game from "./pages/Game";
 import { InterstitialAds } from "./lib/ads";
 
 // Scroll to top on every route change.
@@ -26,6 +27,7 @@ export default function App() {
       <InterstitialAds />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/games/:slug" element={<Game />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/article/:slug" element={<Article />} />
         <Route path="/about" element={<About />} />

@@ -6,7 +6,7 @@ import NewsletterForm from "./NewsletterForm";
 // No external links to social profiles are rendered: we don't link to
 // accounts we can't verify ("linking to content that doesn't exist").
 const footerLinks = [
-  { label: "Home", to: "/" },
+  { label: "Arcade", to: "/" },
   { label: "Blog", to: "/blog" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
@@ -24,9 +24,9 @@ export default function Footer() {
               CodeHatch
             </Link>
             <p>
-              CodeHatch is a developer digest: original articles about building
-              for the web — React, CSS, performance, databases, and engineering
-              culture.
+              CodeHatch is a tiny arcade of silly browser games, plus a
+              developer digest for when you feel like reading instead of
+              clicking.
             </p>
             <p className="footer-contact">
               Questions or feedback?{" "}

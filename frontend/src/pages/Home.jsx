@@ -1,55 +1,66 @@
-import { Fragment, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { AdUnit, ADSLAB_UNITS } from "../lib/ads";
-import { fetchArticles } from "../lib/data";
-import ArticleCard from "../components/ArticleCard";
+import Layout from "../components/Layout";
 import Sidebar from "../components/Sidebar";
 import SidebarLeft from "../components/SidebarLeft";
-import Layout from "../components/Layout";
+import { AdUnit, ADSLAB_UNITS } from "../lib/ads";
+import { GAMES } from "../games";
 
-export default function Home() {
-  const [articles, setArticles] = useState([]);
-  const [loading, setLoading] = useState(true);
+function GameCard({ game }) {
+  const body = (
+    <>
+      <span className="game-emoji" aria-hidden="true">
+        {game.emoji}
+      </span>
+      <span className="game-card-body">
+        <strong>{game.title}</strong>
+        <span className="muted">{game.tagline}</span>
+      </span>
+      <span className={game.soon ? "game-pill soon" : "game-pill"}>
+        {game.soon ? "Soon" : "Play"}
+      </span>
+    </>
+  );
 
-  useEffect(() => {
-    document.title = "CodeHatch — The Developer Digest";
-  }, []);
-
-  useEffect(() => {
-    let alive = true;
-    fetchArticles()
-      .then((list) => {
-        if (alive) setArticles(list);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  const featured = articles.slice(0, 2);
-  const rest = articles.slice(2);
-  const hasContent = articles.length > 0;
+  if (game.soon) {
+    return (
+      <div className="game-card soon" aria-disabled="true">
+        {body}
+      </div>
+    );
+  }
 
   return (
-    <Layout showAd={hasContent}>
-      <main className="home">
-        <section className="hero">
-          <h1>CodeHatch</h1>
+    <Link className="game-card" to={`/games/${game.slug}`}>
+      {body}
+    </Link>
+  );
+}
+
+export default function Home() {
+  useEffect(() => {
+    document.title = "CodeHatch Arcade — silly little games";
+  }, []);
+
+  const playable = GAMES.filter((game) => !game.soon);
+  const comingSoon = GAMES.filter((game) => game.soon);
+
+  return (
+    <Layout>
+      <main className="home arcade">
+        <section className="hero arcade-hero">
+          <p className="hero-kicker">🎮 The CodeHatch Arcade</p>
+          <h1>Dumb little games. Serious time-wasting.</h1>
           <p>
-            Original, practical stories about building for the web — React, CSS,
-            performance, database design, and the engineering culture that
-            shapes it. Free to read, supported by ads.
+            No downloads, no accounts, no skills required. Just press things and
+            see what happens.
           </p>
           <div className="cta">
-            <Link className="btn" to="/blog">
-              Read the Latest
-            </Link>
-            <Link className="btn btn-outline" to="/about">
-              About
+            <a className="btn" href="#games">
+              Pick a game
+            </a>
+            <Link className="btn btn-outline" to="/blog">
+              Read something instead
             </Link>
           </div>
         </section>
@@ -57,38 +68,37 @@ export default function Home() {
         <div className="container">
           <SidebarLeft />
           <div className="content">
-            {/* Top 728x90 banner: the most visible spot, right under the hero */}
             <AdUnit unit={ADSLAB_UNITS.topBanner} className="banner-ad banner-ad-top" />
-            <section className="featured">
-              <h2>Featured this week</h2>
-              {featured.map((article) => (
-                <ArticleCard key={article.id} article={article} />
-              ))}
-              {loading && articles.length === 0 && (
-                <p className="muted">Loading stories…</p>
+
+            <section id="games" className="game-section">
+              <h2>Play now</h2>
+              <div className="game-grid">
+                {playable.map((game) => (
+                  <GameCard key={game.slug} game={game} />
+                ))}
+              </div>
+
+              {comingSoon.length > 0 && (
+                <>
+                  <h2>Coming soon (allegedly)</h2>
+                  <div className="game-grid">
+                    {comingSoon.map((game) => (
+                      <GameCard key={game.slug} game={game} />
+                    ))}
+                  </div>
+                </>
               )}
             </section>
-            <section className="latest">
-              <h2>Latest stories</h2>
-              {rest.map((article, i) => (
-                <Fragment key={article.id}>
-                  {/* In-feed ads only between real content, clearly labeled,
-                      never on an empty screen, and never more ads than content. */}
-                  {i > 0 && i % 4 === 0 && <AdUnit className="infeed-ad" />}
-                  <ArticleCard article={article} />
-                </Fragment>
-              ))}
-            </section>
+
             <AdUnit unit={ADSLAB_UNITS.bottomBanner} className="banner-ad" />
           </div>
+
           <Sidebar>
-            <h3 className="sidebar-title">Most read this week</h3>
+            <h3 className="sidebar-title">House rules</h3>
             <ul className="sidebar-list">
-              {articles.slice(0, 3).map((article) => (
-                <li key={article.id}>
-                  <Link to={`/article/${article.slug}`}>{article.title}</Link>
-                </li>
-              ))}
+              <li>There are no rules.</li>
+              <li>You can't win.</li>
+              <li>That's the point.</li>
             </ul>
           </Sidebar>
         </div>

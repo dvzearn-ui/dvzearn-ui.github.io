@@ -1,0 +1,53 @@
+// Arcade catalog. `component` is required for playable games; `soon` marks
+// the ones that only have a card for now.
+import PressTheButton from "./PressTheButton";
+import BubbleWrap from "./BubbleWrap";
+
+export const GAMES = [
+  {
+    slug: "dont-press-the-button",
+    title: "Don't Press the Button",
+    emoji: "🔴",
+    tagline: "It's begging you. Don't.",
+    component: PressTheButton,
+  },
+  {
+    slug: "bubble-wrap",
+    title: "Bubble Wrap",
+    emoji: "🫧",
+    tagline: "Infinite satisfaction, zero goals.",
+    component: BubbleWrap,
+  },
+  {
+    slug: "wake-the-cat",
+    title: "Wake the Cat",
+    emoji: "🐱",
+    tagline: "Poke the cat. Regret it.",
+    soon: true,
+  },
+  {
+    slug: "claw-machine",
+    title: "Claw Machine",
+    emoji: "🧸",
+    tagline: "It's rigged. You know it's rigged.",
+    soon: true,
+  },
+  {
+    slug: "emoji-rebus",
+    title: "Emoji Rebus",
+    emoji: "🧩",
+    tagline: "Guess the phrase. Blame the emojis.",
+    soon: true,
+  },
+  {
+    slug: "parking-perfection",
+    title: "Parking Perfection",
+    emoji: "🚗",
+    tagline: "Parallel parking, but bouncy.",
+    soon: true,
+  },
+];
+
+export function getGame(slug) {
+  return GAMES.find((game) => game.slug === slug);
+}

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const navItems = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "Arcade" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
