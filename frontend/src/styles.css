@@ -202,7 +202,8 @@ h3 {
   min-width: 0;
 }
 
-.sidebar {
+.sidebar,
+.sidebar-left {
   display: none;
 }
 
@@ -215,6 +216,21 @@ h3 {
     top: 1rem;
     align-self: flex-start;
   }
+  .sidebar-left {
+    display: block;
+    width: 160px;
+    flex: none;
+    position: sticky;
+    top: 1rem;
+    align-self: flex-start;
+  }
+}
+
+/* Ad wrapper in the side rails: space for the 160x600 unit */
+.sidebar-ad {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
 }
 
 /* ---------- article cards ---------- */

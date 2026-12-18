@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { AdUnit, ADSLAB_UNITS } from "../lib/ads";
 import { fetchArticle } from "../lib/data";
 import Sidebar from "../components/Sidebar";
+import SidebarLeft from "../components/SidebarLeft";
 import Layout from "../components/Layout";
 
 function setMetaDescription(content) {
@@ -91,12 +92,12 @@ export default function Article() {
   const paragraphCount = Array.isArray(paragraphs) ? paragraphs.length : 0;
   const showInArticleAd = paragraphCount >= 5;
   const adAfter = 2; // 300x250 after the third paragraph
-  const wideAdAfter = 4; // 728x90 after the fifth paragraph
 
   return (
     <Layout>
       <main className="article-page">
         <div className="container">
+          <SidebarLeft />
           <div className="content">
             <article className="article">
               {image && <img className="article-hero" src={image} alt={title} />}
@@ -117,16 +118,16 @@ export default function Article() {
                 {paragraphs.map((para, i) => (
                   <Fragment key={i}>
                     <p>{para}</p>
+                    {showInArticleAd && i === 0 && (
+                      <AdUnit unit={ADSLAB_UNITS.topBanner} className="banner-ad banner-ad-top" />
+                    )}
                     {showInArticleAd && i === adAfter && (
                       <AdUnit className="inarticle-ad" />
-                    )}
-                    {showInArticleAd && i === wideAdAfter && (
-                      <AdUnit unit={ADSLAB_UNITS.left} className="banner-ad" />
                     )}
                   </Fragment>
                 ))}
                 {showInArticleAd && (
-                  <AdUnit unit={ADSLAB_UNITS.right} className="banner-ad" />
+                  <AdUnit unit={ADSLAB_UNITS.bottomBanner} className="banner-ad" />
                 )}
               </div>
             </article>

@@ -1,9 +1,11 @@
 // lib/ads.jsx — AdsLab integration + ad block components.
 //
 // Content-first ad placement (see pages for usage):
-//   primary    — 300x250 in-feed / in-article ad
-//   left       — 728x90 horizontal banner (top of the content flow)
-//   right      — 728x90 horizontal banner (bottom of the content flow)
+//   primary      — 300x250 in-feed / in-article ad
+//   leftRail     — 160x600 skyscraper in the left column (desktop)
+//   rightRail    — 160x600 skyscraper in the right column (desktop)
+//   topBanner    — 728x90 horizontal banner at the top of the content flow
+//   bottomBanner — 728x90 horizontal banner at the bottom of the content flow
 // No ads in the header or footer, none adjacent to navigation, none above a
 // title or before the first paragraph, and none on pages without publisher
 // content (404/error, contact, privacy, terms, about, empty lists, loading).
@@ -28,19 +30,28 @@ export const AdsContext = createContext(true);
 
 // Public AdsLab banner units from the dashboard (all are public IDs that ship
 // in the page source). Override with .env:
-//   VITE_ADSLAB_BANNER_UNIT / VITE_ADSLAB_LEFT_UNIT / VITE_ADSLAB_RIGHT_UNIT
+//   VITE_ADSLAB_BANNER_UNIT / VITE_ADSLAB_LEFT_RAIL_UNIT /
+//   VITE_ADSLAB_RIGHT_RAIL_UNIT / VITE_ADSLAB_TOP_UNIT / VITE_ADSLAB_BOTTOM_UNIT
 // `height` is the unit's served size, used to reserve space (no layout shift).
 export const ADSLAB_UNITS = {
   primary: {
     id: (import.meta.env.VITE_ADSLAB_BANNER_UNIT || "unit-zqrrx2ayb").trim(),
     height: 250,
   },
-  left: {
-    id: (import.meta.env.VITE_ADSLAB_LEFT_UNIT || "unit-s0bp3y513").trim(),
+  leftRail: {
+    id: (import.meta.env.VITE_ADSLAB_LEFT_RAIL_UNIT || "unit-bzl7129mh").trim(),
+    height: 600,
+  },
+  rightRail: {
+    id: (import.meta.env.VITE_ADSLAB_RIGHT_RAIL_UNIT || "unit-506yho6jv").trim(),
+    height: 600,
+  },
+  topBanner: {
+    id: (import.meta.env.VITE_ADSLAB_TOP_UNIT || "unit-s0bp3y513").trim(),
     height: 90,
   },
-  right: {
-    id: (import.meta.env.VITE_ADSLAB_RIGHT_UNIT || "unit-hzaxphikx").trim(),
+  bottomBanner: {
+    id: (import.meta.env.VITE_ADSLAB_BOTTOM_UNIT || "unit-hzaxphikx").trim(),
     height: 90,
   },
 };

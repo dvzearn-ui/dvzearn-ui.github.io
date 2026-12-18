@@ -23,14 +23,16 @@ The integration lives in `frontend/src/lib/ads.jsx`:
 
 - Queue entry: `{ id: "<unit id>", container: "<container element id>" }` pushed to `window.adslab_banners`.
 - Script: `https://serve.adslab.me/api/banner/js` (loaded once, async).
-- Unit IDs are public and configurable via `VITE_ADSLAB_BANNER_UNIT`, `VITE_ADSLAB_LEFT_UNIT`, `VITE_ADSLAB_RIGHT_UNIT` (defaults in `ads.jsx`).
+- Unit IDs are public and configurable via `VITE_ADSLAB_BANNER_UNIT`, `VITE_ADSLAB_LEFT_RAIL_UNIT`, `VITE_ADSLAB_RIGHT_RAIL_UNIT`, `VITE_ADSLAB_TOP_UNIT`, `VITE_ADSLAB_BOTTOM_UNIT` (defaults in `ads.jsx`).
 
 | Ad block | Unit | Where it appears |
 | --- | --- | --- |
 | **In-feed ad** | `unit-zqrrx2ayb` (300x250) | Occasionally between article cards on the homepage and blog list (only between real content, clearly labeled) |
 | **In-article ad** | `unit-zqrrx2ayb` (300x250) | One ad mid-article on substantial posts (not before the first paragraph, not adjacent to controls) |
-| **Left banner** | `unit-s0bp3y513` (728x90) | Horizontal banner in the content flow (top section of Home/Blog/Article) |
-| **Right banner** | `unit-hzaxphikx` (728x90) | Horizontal banner at the bottom of the content flow (Home/Blog/Article) |
+| **Left rail** | `unit-bzl7129mh` (160x600) | Desktop left column on Home/Blog/Article |
+| **Right rail** | `unit-506yho6jv` (160x600) | Desktop right column on Home/Blog/Article |
+| **Top banner** | `unit-s0bp3y513` (728x90) | Top of the content area (Home under the hero; Blog above the list; Article after the first paragraph) |
+| **Bottom banner** | `unit-hzaxphikx` (728x90) | Bottom of the content area (Home/Blog/Article) |
 
 `AdUnit` lazy-loads the ad when its container enters the viewport and renders **nothing** when ads are disabled or the page doesn't allow ads. `AdsContext` (set by `Layout showAd`) gates advertising per page.
 

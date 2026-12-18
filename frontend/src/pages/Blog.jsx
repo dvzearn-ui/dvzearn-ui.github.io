@@ -5,6 +5,7 @@ import { fetchArticles } from "../lib/data";
 import { CATEGORIES } from "../lib/articles";
 import ArticleCard from "../components/ArticleCard";
 import Sidebar from "../components/Sidebar";
+import SidebarLeft from "../components/SidebarLeft";
 import Layout from "../components/Layout";
 
 export default function Blog() {
@@ -47,6 +48,7 @@ export default function Blog() {
     <Layout showAd={hasContent}>
       <main className="blog">
         <div className="container">
+          <SidebarLeft />
           <div className="content">
             <h1>Blog</h1>
             <p className="muted blog-intro">
@@ -65,20 +67,21 @@ export default function Blog() {
                 </button>
               ))}
             </nav>
+            {/* Top 728x90 banner, directly above the story list */}
+            {filtered.length > 0 && (
+              <AdUnit unit={ADSLAB_UNITS.topBanner} className="banner-ad banner-ad-top" />
+            )}
             {filtered.map((article, i) => (
               <Fragment key={article.id}>
                 {i > 0 && i % 4 === 0 && <AdUnit className="infeed-ad" />}
                 <ArticleCard article={article} />
-                {i === 1 && filtered.length > 4 && (
-                  <AdUnit unit={ADSLAB_UNITS.left} className="banner-ad" />
-                )}
               </Fragment>
             ))}
             {!loading && filtered.length === 0 && (
               <p className="muted">No posts in this category.</p>
             )}
             {filtered.length > 0 && (
-              <AdUnit unit={ADSLAB_UNITS.right} className="banner-ad" />
+              <AdUnit unit={ADSLAB_UNITS.bottomBanner} className="banner-ad" />
             )}
           </div>
           <Sidebar />
