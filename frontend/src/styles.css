@@ -1154,3 +1154,66 @@ a.game-card:hover {
   margin-top: 0.5rem;
   font-size: 1.6rem;
 }
+
+/* Emoji Rebus */
+.game-rebus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rebus-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  width: min(520px, 100%);
+  margin: 1rem 0;
+  padding: 1.5rem 2rem;
+  border: 2px dashed #f59e0b;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fef3c7, #fce7f3 55%, #dbeafe);
+}
+
+.rebus-emojis {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  letter-spacing: 0.15rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.rebus-form {
+  display: flex;
+  gap: 0.6rem;
+  width: min(520px, 100%);
+}
+
+.rebus-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: var(--bg);
+}
+
+.rebus-hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.rebus-hint-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.rebus-final {
+  font-size: 1.15rem;
+  text-align: center;
+}

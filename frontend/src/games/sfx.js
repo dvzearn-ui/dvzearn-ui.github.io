@@ -89,6 +89,17 @@ export function playButtonPress(count) {
   }
 }
 
+// Generic quiz feedback: a happy little triad, or a flat "nope".
+export function playCorrect() {
+  [523, 659, 784].forEach((freq, i) =>
+    tone({ freq, duration: 0.12, type: "triangle", volume: 0.06, when: i * 0.08 })
+  );
+}
+
+export function playWrong() {
+  tone({ freq: 220, endFreq: 150, duration: 0.18, type: "square", volume: 0.04 });
+}
+
 // Claw Machine: a mechanical whir while the claw moves, a metallic grab,
 // a sad slide whistle on a slip, and a coin ding.
 export function playClawWhir() {

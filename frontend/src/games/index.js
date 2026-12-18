@@ -4,6 +4,7 @@ import PressTheButton from "./PressTheButton";
 import BubbleWrap from "./BubbleWrap";
 import WakeTheCat from "./WakeTheCat";
 import ClawMachine from "./ClawMachine";
+import EmojiRebus from "./EmojiRebus";
 
 export const GAMES = [
   {
@@ -39,7 +40,7 @@ export const GAMES = [
     title: "Emoji Rebus",
     emoji: "🧩",
     tagline: "Guess the phrase. Blame the emojis.",
-    soon: true,
+    component: EmojiRebus,
   },
   {
     slug: "parking-perfection",
