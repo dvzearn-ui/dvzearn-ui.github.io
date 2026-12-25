@@ -1,15 +1,16 @@
 // lib/ads.jsx — AdsLab integration + ad block components.
 //
-// Content-first ad placement (see pages for usage):
+// Placement (see pages/layout for usage):
 //   primary      — 300x250 in-feed / in-article ad
-//   leftRail     — 160x600 skyscraper in the left column (desktop)
-//   rightRail    — 160x600 skyscraper in the right column (desktop)
+//   leftRail     — 160x600 skyscraper in the left column (desktop, sticky)
+//   rightRail    — 160x600 skyscraper in the right column (desktop, sticky)
 //   topBanner    — 728x90 horizontal banner at the top of the content flow
 //   bottomBanner — 728x90 horizontal banner at the bottom of the content flow
-// No ads in the header or footer, none adjacent to navigation, none above a
-// title or before the first paragraph, and none on pages without publisher
-// content (404/error, contact, privacy, terms, about, empty lists, loading).
-// Ads are labeled "Advertisements" and kept visually separate from content.
+//   stickyTop    — 728x90 sticky leaderboard under the header (Layout)
+//   stickyBottom — 728x90 sticky bottom bar (Layout, fixed to the viewport)
+// Sticky and in-flow ads render only on pages that allow advertising and are
+// labeled "Advertisements"; none appear on pages without publisher content
+// (404/error, contact, privacy, terms, about, empty lists, loading).
 //
 // The AdsLab unit/placement IDs below are public (they ship in the page
 // source). Nothing secret belongs in a VITE_* value. Ads render only when a
@@ -31,7 +32,9 @@ export const AdsContext = createContext(true);
 // Public AdsLab banner units from the dashboard (all are public IDs that ship
 // in the page source). Override with .env:
 //   VITE_ADSLAB_BANNER_UNIT / VITE_ADSLAB_LEFT_RAIL_UNIT /
-//   VITE_ADSLAB_RIGHT_RAIL_UNIT / VITE_ADSLAB_TOP_UNIT / VITE_ADSLAB_BOTTOM_UNIT
+//   VITE_ADSLAB_RIGHT_RAIL_UNIT / VITE_ADSLAB_TOP_UNIT /
+//   VITE_ADSLAB_BOTTOM_UNIT / VITE_ADSLAB_STICKY_TOP_UNIT /
+//   VITE_ADSLAB_STICKY_BOTTOM_UNIT
 // `height` is the unit's served size, used to reserve space (no layout shift).
 export const ADSLAB_UNITS = {
   primary: {
@@ -52,6 +55,14 @@ export const ADSLAB_UNITS = {
   },
   bottomBanner: {
     id: (import.meta.env.VITE_ADSLAB_BOTTOM_UNIT || "unit-hzaxphikx").trim(),
+    height: 90,
+  },
+  stickyTop: {
+    id: (import.meta.env.VITE_ADSLAB_STICKY_TOP_UNIT || "unit-1hzsg64cp").trim(),
+    height: 90,
+  },
+  stickyBottom: {
+    id: (import.meta.env.VITE_ADSLAB_STICKY_BOTTOM_UNIT || "unit-ts6iiyl7l").trim(),
     height: 90,
   },
 };

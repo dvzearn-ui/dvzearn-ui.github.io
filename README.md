@@ -38,7 +38,7 @@ The integration lives in `frontend/src/lib/ads.jsx`:
 
 - Queue entry: `{ id: "<unit id>", container: "<container element id>" }` pushed to `window.adslab_banners`.
 - Script: `https://serve.adslab.me/api/banner/js` (loaded once, async).
-- Unit IDs are public and configurable via `VITE_ADSLAB_BANNER_UNIT`, `VITE_ADSLAB_LEFT_RAIL_UNIT`, `VITE_ADSLAB_RIGHT_RAIL_UNIT`, `VITE_ADSLAB_TOP_UNIT`, `VITE_ADSLAB_BOTTOM_UNIT` (defaults in `ads.jsx`).
+- Unit IDs are public and configurable via `VITE_ADSLAB_BANNER_UNIT`, `VITE_ADSLAB_LEFT_RAIL_UNIT`, `VITE_ADSLAB_RIGHT_RAIL_UNIT`, `VITE_ADSLAB_TOP_UNIT`, `VITE_ADSLAB_BOTTOM_UNIT`, `VITE_ADSLAB_STICKY_TOP_UNIT`, `VITE_ADSLAB_STICKY_BOTTOM_UNIT` (defaults in `ads.jsx`).
 
 | Ad block | Unit | Where it appears |
 | --- | --- | --- |
@@ -48,6 +48,8 @@ The integration lives in `frontend/src/lib/ads.jsx`:
 | **Right rail** | `unit-506yho6jv` (160x600) | Desktop right column on Home/Blog/Article |
 | **Top banner** | `unit-s0bp3y513` (728x90) | Top of the content area (Home under the hero; Blog above the list; Article after the first paragraph) |
 | **Bottom banner** | `unit-hzaxphikx` (728x90) | Bottom of the content area (Home/Blog/Article) |
+| **Sticky top** | `unit-1hzsg64cp` (728x90) | Sticky leaderboard directly under the header, on content pages (Layout) |
+| **Sticky bottom** | `unit-ts6iiyl7l` (728x90) | Sticky bottom bar fixed to the viewport bottom, on content pages (Layout) |
 
 `AdUnit` lazy-loads the ad when its container enters the viewport and renders **nothing** when ads are disabled or the page doesn't allow ads. `AdsContext` (set by `Layout showAd`) gates advertising per page.
 
