@@ -48,26 +48,28 @@ export default function Home() {
   return (
     <Layout>
       <main className="home arcade">
-        <section className="hero arcade-hero">
-          <p className="hero-kicker">🎮 The CodeHatch Arcade</p>
-          <h1>Dumb little games. Serious time-wasting.</h1>
-          <p>
-            No downloads, no accounts, no skills required. Just press things and
-            see what happens.
-          </p>
-          <div className="cta">
-            <a className="btn" href="#games">
-              Pick a game
-            </a>
-            <Link className="btn btn-outline" to="/blog">
-              Read something instead
-            </Link>
-          </div>
-        </section>
-
+        {/* Hero lives in the centre column, framed by the ad rails, so the
+            column ads are visible immediately on load. */}
         <div className="container">
           <SidebarLeft />
           <div className="content">
+            <section className="hero arcade-hero">
+              <p className="hero-kicker">🎮 The CodeHatch Arcade</p>
+              <h1>Dumb little games. Serious time-wasting.</h1>
+              <p>
+                No downloads, no accounts, no skills required. Just press things
+                and see what happens.
+              </p>
+              <div className="cta">
+                <a className="btn" href="#games">
+                  Pick a game
+                </a>
+                <Link className="btn btn-outline" to="/blog">
+                  Read something instead
+                </Link>
+              </div>
+            </section>
+
             <AdUnit unit={ADSLAB_UNITS.topBanner} className="banner-ad banner-ad-top" />
 
             <section id="games" className="game-section">

@@ -779,6 +779,80 @@ form textarea {
   margin-right: auto;
 }
 
+/* Home arcade: hero card in the centre column, framed by obvious ad rails */
+.home {
+  background: linear-gradient(180deg, #faf5ff 0%, #ffffff 460px);
+}
+
+.home .container {
+  max-width: 1240px;
+}
+
+.home .arcade-hero {
+  border-radius: 24px;
+  padding: 2.25rem 1.5rem;
+  margin: 0 0 1.25rem;
+  box-shadow: 0 14px 30px rgba(91, 33, 182, 0.25);
+}
+
+.home .arcade-hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.home .banner-ad-top {
+  margin-top: 0;
+}
+
+.home .game-section {
+  scroll-margin-top: 215px;
+}
+
+.home .game-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.home .game-card {
+  border-radius: 18px;
+}
+
+/* Column ads as boxed sponsored panels, hard to miss */
+.home .sidebar-ad {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.85rem 0.5rem 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.home .sidebar-ad .ad-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+/* Show the home rails from 901px up (elsewhere they start at 1101px), with a
+   slimmer right column so the 160px ad fills its panel. */
+@media (min-width: 901px) {
+  .home .sidebar-left {
+    display: block;
+    width: 160px;
+    flex: none;
+    position: sticky;
+    top: var(--rail-top, 1rem);
+    align-self: flex-start;
+  }
+  .home .sidebar {
+    display: block;
+    width: 220px;
+    flex: none;
+    position: sticky;
+    top: var(--rail-top, 1rem);
+    align-self: flex-start;
+  }
+}
+
 .hero-kicker {
   display: inline-block;
   background: rgba(255, 255, 255, 0.16);
